@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M. Archana – Computer Science Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of M. Archana, an M.Sc. Computer Science student. Visitors read about her education, skills, three projects, certificate and contact details. Soft violet and peach design with a code-window hero; similar to a developer résumé site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3FF;--surface:#FFFFFF;--ink:#241A4F;--muted:#5E5780;--accent:#6D4AFF;--accent-ink:#FFFFFF;--peach:#FFC9B5;--line:#DDD6F7;
+--display:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'Figtree','Segoe UI',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150F33;--surface:#211850;--ink:#EFEAFF;--muted:#B3A9DE;--accent:#A28BFF;--accent-ink:#150F33;--peach:#FFB59B;--line:#3A2F7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150F33;--surface:#211850;--ink:#EFEAFF;--muted:#B3A9DE;--accent:#A28BFF;--accent-ink:#150F33;--peach:#FFB59B;--line:#3A2F7A;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1040px;margin:auto;padding:.8rem 1.25rem;display:flex;gap:1.25rem;align-items:center;overflow-x:auto;white-space:nowrap}
+nav b{font:800 1.15rem var(--display);margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+main{max-width:1040px;margin:auto;padding:0 1.25rem}
+section{padding:4.5rem 0 0}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:1.5rem;letter-spacing:-.02em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1rem;max-width:62ch}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:2.5rem;align-items:center;padding-top:3.5rem}
+.hero .role{font:600 1.25rem var(--display);color:var(--accent);margin:1rem 0 .5rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.code{background:var(--surface);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--peach);overflow:hidden;font:500 .95rem/1.7 ui-monospace,Consolas,monospace}
+.code .bar{display:flex;gap:6px;padding:.6rem .9rem;border-bottom:2px solid var(--ink);background:var(--peach)}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.55}
+.code pre{margin:0;padding:1rem 1.2rem;overflow-x:auto}
+.k{color:var(--accent)}.s{color:#C2410C}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .s{color:#FFB59B}}
+:root[data-theme="dark"] .s{color:#FFB59B}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.box small{color:var(--muted);display:block;margin-top:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
+.chips li{padding:.4rem .9rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:500}
+.chips.hot li{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.skills h3{margin-bottom:.75rem;font-size:1.05rem;color:var(--muted)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{font:600 1rem var(--body);padding:.6rem 1.1rem;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.75rem}
+.proj ul{padding-left:1.2rem;margin:.5rem 0 0}
+.proj li{margin:.25rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:2.5rem;margin-top:1rem}
+.contact h2{color:var(--bg)}
+.contact a{color:var(--peach);font-weight:600;font-size:1.15rem;word-break:break-all}
+footer{max-width:1040px;margin:auto;padding:3rem 1.25rem 2rem;color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}section{padding-top:3.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+<b>M. Archana</b><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#goals">Goals</a><a href="#contact">Contact</a>
+</nav></header>
+<main>
+<section class="hero" id="home">
+<div>
+<h1>Hi, I’m Archana.</h1>
+<p class="role">M.Sc. Computer Science student</p>
+<p>I’m interested in web development, full stack development and emerging technologies. Explore my education, skills, projects and certificate.</p>
+<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<div class="code" aria-label="Summary of Archana’s profile">
+<div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> archana = {
+  studying: <span class="s">"M.Sc. Computer Science"</span>,
+  year: <span class="s">"2nd"</span>,
+  college: <span class="s">"Government Arts College"</span>,
+  knows: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>,
+          <span class="s">"JavaScript"</span>, <span class="s">"MySQL"</span>],
+  learning: <span class="s">"Full Stack Development"</span>,
+  location: <span class="s">"Kumbakonam"</span>
+};</pre>
+</div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<p>I’m in the second year of my M.Sc. Computer Science at Government Arts College, Kumbakonam. I completed my B.Sc. Computer Science at Idhaya College for Women, Kumbakonam.</p>
+<p>I’m passionate about technology, web development and software development, with working knowledge of HTML, CSS, JavaScript and MySQL. I want to learn Full Stack Development, Artificial Intelligence and Machine Learning, and I enjoy building creative projects that sharpen my problem-solving skills.</p>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<div class="edu">
+<div class="box"><h3>M.Sc. Computer Science</h3><small>Postgraduate · 2nd year</small><p style="margin-top:.75rem">Government Arts College, Kumbakonam</p></div>
+<div class="box"><h3>B.Sc. Computer Science</h3><small>Undergraduate</small><p style="margin-top:.75rem">Idhaya College for Women, Kumbakonam</p></div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Technical skills</h2>
+<div class="skills">
+<div><h3>Web technologies</h3><ul class="chips hot"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+<div><h3>Database</h3><ul class="chips hot"><li>MySQL</li></ul></div>
+<div><h3>Development</h3><ul class="chips"><li>Front-end development</li><li>Website design</li><li>Database management</li><li>Full stack (learning)</li></ul></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="tabs" role="tablist" aria-label="Projects">
+<button role="tab" id="t0" aria-selected="true" aria-controls="panel">Traffic sign detection</button>
+<button role="tab" id="t1" aria-selected="false" aria-controls="panel">AI chatbot</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="panel">Institute website</button>
+</div>
+<div class="proj" id="panel" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section id="goals">
+<h2>Interests and strengths</h2>
+<div class="two">
+<div><h3 style="margin-bottom:.75rem">Areas of interest</h3><ul class="chips"><li>Full stack web development</li><li>Front-end development</li><li>Artificial intelligence</li><li>Machine learning</li><li>Software development</li><li>Database management</li><li>Web applications</li></ul></div>
+<div><h3 style="margin-bottom:.75rem">Strengths</h3><ul class="chips hot"><li>Quick learner</li><li>Hardworking</li><li>Positive attitude</li><li>Problem solving</li><li>Time management</li><li>Teamwork</li><li>Adaptable</li><li>Self-motivated</li></ul></div>
+</div>
+<div class="box" style="margin-top:2rem"><h3>Certification</h3><p style="margin:.5rem 0 0">Front-End Developer Certificate</p></div>
+<div class="box" style="margin-top:1rem"><h3>Career objective</h3><p style="margin:.5rem 0 0">To find a challenging opportunity in the IT industry where I can apply my computer science knowledge, technical skills and creativity, gain practical experience, learn emerging technologies and grow as a professional software developer.</p></div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Let’s connect</h2>
+<p>I’m always happy to learn new technologies, hear about career opportunities and meet professionals in the IT industry.</p>
+<p><a href="mailto:archanamurugesan1708@gmail.com">archanamurugesan1708@gmail.com</a></p>
+<p style="margin:0"><a href="tel:+919626295338">9626295338</a></p>
+</div>
+</section>
+</main>
+<footer>Thank you for visiting. Designed by M. Archana · Kumbakonam, Tamil Nadu</footer>
+<script>
+var P=[
+{t:"Traffic Sign Detection and Classification in Real Time",d:"Detects and classifies traffic signs in real time using computer vision and machine learning. The system identifies different types of signs and gives useful information to support road safety and intelligent transportation.",o:["Detect traffic signs automatically","Classify different traffic signs","Support road safety","Explore real-time image processing"]},
+{t:"AI Chatbot",d:"An AI-based chatbot that talks with users and answers their questions automatically. It helps people get information quickly and improves communication through conversation.",o:["Provide automated responses","Improve user interaction","Answer user questions","Reduce manual communication"]},
+{t:"Institute Website",d:"A web application that presents an educational institute: its courses, facilities and contact details, in a simple and friendly interface.",o:["Provide institute information online","Display available courses","Give details about facilities","Make information easy to find"]}];
+var tabs=document.querySelectorAll('[role=tab]'),panel=document.getElementById('panel');
+function show(i){tabs.forEach(function(b,j){b.setAttribute('aria-selected',j==i)});
+var p=P[i];panel.setAttribute('aria-labelledby','t'+i);
+panel.innerHTML='<h3>'+p.t+'</h3><p style="margin-top:.75rem">'+p.d+'</p><strong>Objectives</strong><ul>'+p.o.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i)});
+b.addEventListener('keydown',function(e){var n=e.key=='ArrowRight'?i+1:e.key=='ArrowLeft'?i-1:null;if(n!==null){n=(n+3)%3;show(n);tabs[n].focus()}})});
+show(0);
+</script>
+</body>
+</html>
